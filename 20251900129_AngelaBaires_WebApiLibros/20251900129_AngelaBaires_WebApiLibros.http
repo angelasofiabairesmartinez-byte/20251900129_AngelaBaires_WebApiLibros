@@ -1,0 +1,6 @@
+@_20251900129_AngelaBaires_WebApiLibros_HostAddress = http://localhost:5042
+
+GET {{_20251900129_AngelaBaires_WebApiLibros_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
