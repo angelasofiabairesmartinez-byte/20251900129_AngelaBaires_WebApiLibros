@@ -4,12 +4,12 @@
     {
         public int Id { get; set; }
 
-        public string Titulo { get; set; } = string.Empty;
+        public string Nombre { get; set; } = string.Empty;
 
-        public string Autor { get; set; } = string.Empty;
+        public string Descripcion { get; set; } = string.Empty;
 
-        public int AnioPublicacion { get; set; }
+        public int CategoriaId { get; set; }
 
-        public bool Disponible { get; set; }
+        public bool Activo { get; set; }
     }
 }

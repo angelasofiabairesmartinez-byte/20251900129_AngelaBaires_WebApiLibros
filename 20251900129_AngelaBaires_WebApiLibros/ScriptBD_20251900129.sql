@@ -1,0 +1,21 @@
+CREATE DATABASE LibreriaDB_20251900129;
+GO
+
+USE LibreriaDB_20251900129;
+GO
+
+CREATE TABLE Categorias(
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre NVARCHAR(100) NOT NULL,
+    Activo BIT NOT NULL
+);
+
+CREATE TABLE Libros(
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre NVARCHAR(150) NOT NULL,
+    Descripcion NVARCHAR(300),
+    CategoriaId INT NOT NULL,
+    Activo BIT NOT NULL,
+    CONSTRAINT FK_Libros_Categorias FOREIGN KEY (CategoriaId)
+        REFERENCES Categorias(Id)
+);

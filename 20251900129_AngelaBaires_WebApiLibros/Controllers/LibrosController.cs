@@ -16,41 +16,35 @@ namespace _20251900129_AngelaBaires_WebApiLibros.Controllers
         }
 
         [HttpGet]
-        public ActionResult<List<Libro>> Get()
+        public IActionResult Get()
         {
-            return Ok(_service.ObtenerTodos());
+            return Ok(_service.GetAll());
         }
 
         [HttpGet("{id}")]
-        public ActionResult<Libro> GetById(int id)
+        public IActionResult GetById(int id)
         {
-            var libro = _service.ObtenerPorId(id);
-
-            if (libro == null)
-                return NotFound();
-
+            var libro = _service.GetById(id);
+            if (libro == null) return NotFound();
             return Ok(libro);
         }
 
         [HttpPost]
-        public ActionResult Post([FromBody] Libro libro)
+        public IActionResult Post([FromBody] Libro libro)
         {
-            _service.Agregar(libro);
-            return Ok();
+            return Ok(_service.Add(libro));
         }
 
-        [HttpPut("{id}")]
-        public ActionResult Put(int id, [FromBody] Libro libro)
+        [HttpPut]
+        public IActionResult Put([FromBody] Libro libro)
         {
-            _service.Modificar(id, libro);
-            return Ok();
+            return Ok(_service.Update(libro));
         }
 
         [HttpDelete("{id}")]
-        public ActionResult Delete(int id)
+        public IActionResult Delete(int id)
         {
-            _service.Eliminar(id);
-            return Ok();
+            return Ok(_service.Delete(id));
         }
     }
 }

@@ -1,61 +1,49 @@
-﻿using System.Linq;
-using _20251900129_AngelaBaires_WebApiLibros.Domain.Entities;
+﻿using _20251900129_AngelaBaires_WebApiLibros.Domain.Entities;
+using _20251900129_AngelaBaires_WebApiLibros.Infrastructure.Context;
 
 namespace _20251900129_AngelaBaires_WebApiLibros.Application.Services
 {
     public class LibroAppService
     {
-        private List<Libro> _libros;
+        private readonly LibreriaDbContext _context;
 
-        public LibroAppService()
+        public LibroAppService(LibreriaDbContext context)
         {
-            _libros = new List<Libro>
-            {
-                new Libro { Id = 1, Titulo = "El duque y yo", Autor = "Julia Quinn", AnioPublicacion = 2000, Disponible = true },
-                new Libro { Id = 2, Titulo = "El vizconde que me amo", Autor = "Julia Quinn", AnioPublicacion = 2000, Disponible = true },
-                new Libro { Id = 3, Titulo = "Te doy mi corazon", Autor = "Julia Quinn", AnioPublicacion = 2001, Disponible = true },
-                new Libro { Id = 4, Titulo = "Seduciendo a Mr. Bridgerton", Autor = "Julia Quinn", AnioPublicacion = 2002, Disponible = true },
-                new Libro { Id = 5, Titulo = "A Sir Phillip, con amor", Autor = "Julia Quinn", AnioPublicacion = 2003, Disponible = true }
-            };
+            _context = context;
         }
 
-        public List<Libro> ObtenerTodos()
+        public List<Libro> GetAll()
         {
-            return _libros;
+            return _context.Libros.ToList();
         }
 
-        public Libro? ObtenerPorId(int id)
+        public Libro GetById(int id)
         {
-            return _libros.FirstOrDefault(l => l.Id == id);
+            return _context.Libros.FirstOrDefault(x => x.Id == id);
         }
 
-        public void Agregar(Libro nuevoLibro)
+        public Libro Add(Libro libro)
         {
-            nuevoLibro.Id = _libros.Max(l => l.Id) + 1;
-            _libros.Add(nuevoLibro);
+            _context.Libros.Add(libro);
+            _context.SaveChanges();
+            return libro;
         }
 
-        public void Modificar(int id, Libro libroActualizado)
+        public Libro Update(Libro libro)
         {
-            var libro = _libros.FirstOrDefault(l => l.Id == id);
-
-            if (libro == null)
-                throw new Exception("Libro no encontrado.");
-
-            libro.Titulo = libroActualizado.Titulo;
-            libro.Autor = libroActualizado.Autor;
-            libro.AnioPublicacion = libroActualizado.AnioPublicacion;
-            libro.Disponible = libroActualizado.Disponible;
+            _context.Libros.Update(libro);
+            _context.SaveChanges();
+            return libro;
         }
 
-        public void Eliminar(int id)
+        public bool Delete(int id)
         {
-            var libro = _libros.FirstOrDefault(l => l.Id == id);
+            var libro = _context.Libros.FirstOrDefault(x => x.Id == id);
+            if (libro == null) return false;
 
-            if (libro == null)
-                throw new Exception("Libro no encontrado.");
-
-            _libros.Remove(libro);
+            _context.Libros.Remove(libro);
+            _context.SaveChanges();
+            return true;
         }
     }
 }
